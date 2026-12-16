@@ -5,13 +5,12 @@ import os
 import sys
 
 from mwc import __version__
-from mwc.counting import analyze_file, file_sig
+from mwc.counting import analyze_text, hash_text
 from mwc.storage import (
     DEFAULT_STORE_DIR,
     export_csv,
     list_records,
     save_count,
-    store_path_for,
 )
 
 
@@ -45,12 +44,24 @@ def build_parser():
     return parser
 
 
+def read_manuscript(path):
+    """Read a manuscript file's text, or print an error and return None."""
+    abs_path = os.path.abspath(path)
+    try:
+        with open(abs_path, "r", encoding="utf-8") as handle:
+            return abs_path, handle.read()
+    except OSError as exc:
+        print("error: cannot read {}: {}".format(path, exc), file=sys.stderr)
+        return None
+
+
 def cmd_count(args):
-    if not os.path.isfile(args.file):
-        print("error: file not found: " + args.file, file=sys.stderr)
+    loaded = read_manuscript(args.file)
+    if loaded is None:
         return 1
-    abs_path, file_hash, _mtime = file_sig(args.file)
-    result = analyze_file(args.file)
+    abs_path, text = loaded
+    file_hash = hash_text(text)
+    result = analyze_text(text)
     record = save_count(args.store, abs_path, file_hash, result)
     print(
         "file: {}\nwords: {}\npages: {}\nreading time: {} min {} sec".format(

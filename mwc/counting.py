@@ -1,5 +1,6 @@
 """Counting logic for manuscript files."""
 
+import hashlib
 import math
 import os
 from datetime import datetime, timezone
@@ -56,13 +57,16 @@ def analyze_file(path):
 def file_sig(path):
     """Return (absolute path, sha256 hex digest, mtime) for a file."""
     abs_path = os.path.abspath(path)
-    import hashlib
-
     digest = hashlib.sha256()
     with open(abs_path, "rb") as handle:
         for chunk in iter(lambda: handle.read(65536), b""):
             digest.update(chunk)
     return abs_path, digest.hexdigest(), os.path.getmtime(abs_path)
+
+
+def hash_text(text):
+    """Return the sha256 hex digest of a text string."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def timestamp_now():
