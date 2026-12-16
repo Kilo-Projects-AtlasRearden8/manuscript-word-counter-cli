@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manuscript-word-counter"
+version = "1.0.0"
+description = "Local-first CLI counting words, pages, and reading time for manuscript files with JSON storage and CSV export."
+requires-python = ">=3.8"
+authors = [{ name = "Asdale Dynamics, LLC" }]
+license = { text = "MIT" }
+
+[project.scripts]
+mwc = "mwc.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"

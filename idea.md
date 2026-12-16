@@ -1,0 +1,6 @@
+Problem: Dylan Asdale writes long AI-manuscript drafts in Markdown and needs to know word counts, page counts, and estimated reading time per chapter before KDP formatting. Today he pastes chapters into free web word counters one at a time, which leaks draft text to third-party servers, requires internet, gives no per-file page estimate, and stores nothing locally so he cannot track count changes across revisions of the same manuscript.
+Who: Dylan Asdale, a registered nurse turned AI author and founder of Asdale Dynamics, LLC (Indiana), plus other indie authors and self-publishers writing book manuscripts locally in Markdown.
+Today: Authors paste manuscript text into web-based word counters (e.g. wordcounter.net) or estimate page counts by hand; this is slow, non-private, internet-dependent, and produces no local record of counts per file or over time.
+Alternatives: (1) wc -w counts words only, ignores pages/reading time, gives no per-file or historical tracking. (2) Web word counters give word counts but require internet, send draft text to a third party, and store nothing locally.
+Why this wins: A local-first Python CLI counts words, pages, and reading time for manuscript files, stores results in local JSON per manuscript, exports CSV, and never sends text anywhere or requires an API key.
+VERDICT: BUILD
