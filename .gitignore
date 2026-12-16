@@ -1,5 +1,8 @@
-.mwc_store/
-__pycache__/
 *.pyc
-.venv/
 .env
+.env.*
+.mwc_store/
+.venv/
+__pycache__/
+dist/*.tmp
+node_modules/
